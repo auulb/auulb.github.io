@@ -1,4 +1,4 @@
-const settings = {"salt":"b1y5mha+2CszovYoxL1gsA==","iterations":300000,"proofIv":"BcH2PC6tfpT6W9gn","proof":"E/EBFqtfNdK/eVPBgri8Z/ytk49H+g==","bundle":"bundle.bin"};
+const settings = {"salt":"b1y5mha+2CszovYoxL1gsA==","iterations":300000,"proofIv":"eEEOSBXR33iqeSS1","proof":"vRRjVS9aIXHE/T+T/2j8D0gwivRUFw==","bundle":"bundle.bin"};
 const form = document.querySelector('#gate');
 const input = document.querySelector('#access-code');
 const status = document.querySelector('#gate-status');
