@@ -117,7 +117,7 @@ a:focus-visible, button:focus-visible {
   letter-spacing: .045em;
 }
 
-.masthead a, .source, .footer a {
+.index-jump, .source, .footer a {
   display: inline-flex;
   align-items: center;
   gap: .4rem;
@@ -125,7 +125,15 @@ a:focus-visible, button:focus-visible {
   color: var(--secondary-ink);
 }
 
-.masthead a:hover, .source:hover, .footer a:hover {
+.index-jump {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.index-jump:hover, .source:hover, .footer a:hover {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: .25em;

@@ -51,7 +51,7 @@ await writeFile(new URL('index.html', output), `<!doctype html>
     <header class="masthead">
       <span class="handle" data-reveal hidden>@${account}</span>
       <nav aria-label="页面导航">
-        <a href="#repositories" data-reveal hidden>仓库索引 <span aria-hidden="true">↓</span></a>
+        <button class="index-jump" id="index-jump" type="button" data-reveal hidden>仓库索引 <span aria-hidden="true">↓</span></button>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="夜间模式" title="夜间模式" aria-pressed="false" hidden>
           <span class="moon" aria-hidden="true"></span>
         </button>
@@ -63,7 +63,7 @@ await writeFile(new URL('index.html', output), `<!doctype html>
         <h1 id="title" lang="en" tabindex="-1">Joy</h1>
         <div class="intro">
           <p>${description}</p>
-          <a class="profile" href="${profile}" data-reveal hidden>GitHub <span aria-hidden="true">↗</span></a>
+          <a class="profile" href="${profile}" target="_blank" rel="noopener" data-reveal hidden>GitHub <span aria-hidden="true">↗</span></a>
         </div>
         <div class="card-keys" id="card-keys" role="group" aria-label="名片按钮" hidden>
           <button type="button" value="k">k</button>
@@ -73,13 +73,13 @@ await writeFile(new URL('index.html', output), `<!doctype html>
       </section>
       <section class="repositories" id="repositories" aria-labelledby="repository-title" data-reveal hidden>
         <div class="section-heading">
-          <h2 id="repository-title">仓库索引</h2>
+          <h2 id="repository-title" tabindex="-1">仓库索引</h2>
           <p>${cards.length} 个公开仓库</p>
         </div>
         ${cards.length ? `<ul class="grid" role="list">${cards.map(renderCard).join('')}</ul>` : ''}
       </section>
     </main>
-    ${hasArchive ? '<footer class="footer" data-reveal hidden><a href="./archive/">旧站归档 <span aria-hidden="true">↗</span></a></footer>' : ''}
+    ${hasArchive ? '<footer class="footer" data-reveal hidden><a href="./archive/" target="_blank" rel="noopener">旧站归档 <span aria-hidden="true">↗</span></a></footer>' : ''}
   </div>
   <script>
     const home = document.getElementById('home');
@@ -122,6 +122,11 @@ await writeFile(new URL('index.html', output), `<!doctype html>
         showDirectory(true);
         document.getElementById('title').focus();
       }
+    });
+
+    document.getElementById('index-jump').addEventListener('click', () => {
+      document.getElementById('repository-title').focus({ preventScroll: true });
+      document.getElementById('repositories').scrollIntoView();
     });
 
     const root = document.documentElement;
@@ -180,8 +185,8 @@ function renderCard(repo) {
             <div class="card-heading"><h3>${title}</h3>${language}</div>
             ${summary}
             <div class="card-links">
-              ${repo.demo ? `<a class="demo" href="${escapeHtml(repo.demo)}" aria-label="在线体验 ${title}">在线体验 <span aria-hidden="true">↗</span></a>` : ''}
-              ${repo.github ? `<a class="source" href="${escapeHtml(repo.github)}" aria-label="${title} 的 GitHub 仓库">GitHub <span aria-hidden="true">↗</span></a>` : ''}
+              ${repo.demo ? `<a class="demo" href="${escapeHtml(repo.demo)}" target="_blank" rel="noopener" aria-label="在线体验 ${title}">在线体验 <span aria-hidden="true">↗</span></a>` : ''}
+              ${repo.github ? `<a class="source" href="${escapeHtml(repo.github)}" target="_blank" rel="noopener" aria-label="${title} 的 GitHub 仓库">GitHub <span aria-hidden="true">↗</span></a>` : ''}
             </div>
           </li>`;
 }
