@@ -86,6 +86,7 @@ await writeFile(new URL('index.html', output), `<!doctype html>
     const keyToggle = document.getElementById('key-toggle');
     const cardKeys = document.getElementById('card-keys');
     const directoryContent = home.querySelectorAll('[data-reveal]');
+    const unlockKey = 'joy:directory-unlocked';
     const sequence = 'jwj';
     let revealClicks = 0;
     let progress = 0;
@@ -104,6 +105,16 @@ await writeFile(new URL('index.html', output), `<!doctype html>
       keyToggle.hidden = open;
     }
 
+    function restoreDirectory() {
+      let open = home.dataset.view === 'directory';
+      try {
+        open ||= localStorage.getItem(unlockKey) === '1';
+      } catch {
+        // Browser storage can be disabled.
+      }
+      showDirectory(open);
+    }
+
     keyToggle.addEventListener('click', () => {
       if (!cardKeys.hidden) {
         showKeyButtons(false);
@@ -112,7 +123,6 @@ await writeFile(new URL('index.html', output), `<!doctype html>
       revealClicks += 1;
       if (revealClicks === 5) showKeyButtons(true);
     });
-    keyToggle.hidden = false;
 
     cardKeys.addEventListener('click', (event) => {
       const button = event.target.closest('button');
@@ -120,6 +130,11 @@ await writeFile(new URL('index.html', output), `<!doctype html>
       progress = button.value === sequence[progress] ? progress + 1 : 0;
       if (progress === sequence.length) {
         showDirectory(true);
+        try {
+          localStorage.setItem(unlockKey, '1');
+        } catch {
+          // Unlock still works for the current page.
+        }
         document.getElementById('title').focus();
       }
     });
@@ -147,11 +162,12 @@ await writeFile(new URL('index.html', output), `<!doctype html>
     systemTheme.addEventListener('change', updateThemeControl);
     window.addEventListener('pageshow', (event) => {
       if (event.persisted) {
-        showDirectory(false);
+        restoreDirectory();
         delete root.dataset.theme;
         updateThemeControl();
       }
     });
+    restoreDirectory();
     updateThemeControl();
     themeToggle.hidden = false;
   </script>
