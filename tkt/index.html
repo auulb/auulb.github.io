@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./entry.css">
+  <script type="module" src="./entry.js"></script>
+  <title>访问验证</title>
+</head>
+<body class="locked">
+  <main class="lock-card">
+    <h1>访问验证</h1>
+    <form id="gate">
+      <label for="access-code">密码</label>
+      <input type="password" id="access-code" autocomplete="current-password" required maxlength="256">
+      <button type="submit">继续</button>
+      <p role="status" id="gate-status"></p>
+    </form>
+  </main>
+</body>
+</html>
