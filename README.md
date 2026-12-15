@@ -1,4 +1,16 @@
-# Digital Obsidian Garden + GitHub Pages
+# Joy · 仓库索引
+
+首页在构建时同步 `auulb` 的公开仓库，并按最近推送时间倒序排列。GitHub Actions 每天刷新一次，也可以在 Actions 手动运行 GitHub Pages 工作流。
+
+编辑 [`portfolio/repositories.json`](portfolio/repositories.json)，可以为指定仓库设置 `title`、`description` 和 `demo`。`"hidden": true` 会隐藏卡片。省略 `demo` 时优先使用 GitHub 仓库的 Website 地址，其次是已启用的 GitHub Pages 地址。`"demo": null` 会移除在线体验入口。
+
+使用 Node.js 22 运行 `npm ci` 和 `npm run build`。发布目录为 `dist/`，数字花园归档位于 `dist/archive/`。单独运行 `npm run build:portfolio` 可以刷新首页。
+
+GitHub Pages 的发布来源为 GitHub Actions。工作流还会将 `gh-pages` 分支的 `tkt/` 一并发布到 `/tkt/`。如果只更新了该分支的 `tkt/`，可以手动运行工作流来立即发布。
+
+## 旧数字花园模板说明
+
+以下保留原模板的配置说明，供查看归档的来源。
 
 ## Note about archival
 Maintaining this fork is a chore. Web-dev stuff is coded so flakey and bug-prone. There are vulnerabilities every other day. Just keeping up with package updates is a whole job. I do not feel like investing more time into this.

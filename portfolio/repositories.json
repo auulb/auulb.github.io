@@ -1,0 +1,51 @@
+{
+  "todayJob": {
+    "title": "TodayJob",
+    "description": "目标城市招聘日报与 GitHub Trending 日报。"
+  },
+  "skill-radar": {
+    "title": "Skill Radar",
+    "description": "搜索短剧创作相关的 AI skills，跟踪社区仓库更新。"
+  },
+  "opsdesk": {
+    "title": "OpsDesk",
+    "description": "面向 OA、ERP、MES 等企业信息系统的运维工作台。"
+  },
+  "flowpilot": {
+    "title": "FlowPilot",
+    "description": "从流程盘点、AI 方案到自动化执行和复盘的工作平台。"
+  },
+  "58house-monitor": {
+    "title": "58 同城房源监控",
+    "description": "定时跟踪多城市二手房源，支持去重、查询和 Excel 导出。"
+  },
+  "autolink-auto-portal": {
+    "title": "AutoLink",
+    "description": "汽车电控产品门户，包含产品管理、数据看板和 CAN 总线监控。"
+  },
+  "crossborder-hub": {
+    "title": "CrossBorder Hub",
+    "description": "跨境电商多平台运营中台。"
+  },
+  "ecommerce-erp": {
+    "title": "电商 ERP",
+    "description": "面向电商业务的全栈 ERP 管理系统。"
+  },
+  "mediaOPC": {
+    "description": "串联视频制作、发布与数据复盘的工作流工具。",
+    "demo": "https://auulb.github.io/mediaOPC/"
+  },
+  "maidaju": {
+    "title": "麦搭局",
+    "description": "为多人点餐整理成员偏好，并规划每个人的餐盘。",
+    "demo": "https://auulb.github.io/maidaju/"
+  },
+  "testJavaSpringLibrary": {
+    "title": "图书馆管理系统",
+    "description": "基于 Spring Boot 的图书借阅、归还与权限管理工具。"
+  },
+  "testsolidity": {
+    "title": "CryptoStarter",
+    "description": "通过代币和链上留言板熟悉 Solidity 的入门项目。"
+  }
+}
